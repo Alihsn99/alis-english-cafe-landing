@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali's English Cafe ｜ おうちで英語ことば遊び</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF7F0;
+    --paper-warm: #F6EFE2;
+    --ink: #2B2620;
+    --persimmon: #D96C3F;
+    --persimmon-deep: #B8532B;
+    --moss: #6B7A5E;
+    --gold: #C9A15A;
+    --line-green: #06C755;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Texture layer */
+  .texture {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(201,161,90,0.06) 0%, transparent 45%),
+                       radial-gradient(circle at 80% 70%, rgba(107,122,94,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 72px 0 48px;
+    text-align: center;
+  }
+
+  .brand-logo {
+    display: block;
+    width: 96px;
+    height: auto;
+    margin: 0 auto 10px;
+  }
+
+  .brand-mark {
+    font-family: 'Libre Baskerville', 'Georgia', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 6vw, 34px);
+    letter-spacing: 0.01em;
+    color: var(--persimmon-deep);
+    margin-bottom: 20px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--moss);
+    font-weight: 500;
+    padding: 6px 16px;
+    border: 1px solid rgba(107,122,94,0.35);
+    border-radius: 100px;
+    margin-bottom: 28px;
+    background: rgba(107,122,94,0.06);
+  }
+
+  .hero-illo {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 24px;
+    margin: 0 auto 32px;
+    display: block;
+    box-shadow: 0 16px 40px -16px rgba(43,38,32,0.35);
+    animation: floatIn 1.1s ease-out;
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hero h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 900;
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero h1 .accent {
+    color: var(--persimmon-deep);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .hero .lede {
+    font-size: 16.5px;
+    color: rgba(43,38,32,0.72);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    font-weight: 400;
+  }
+
+  /* CTA button */
+  .line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: white;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 17px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px -8px rgba(6,199,85,0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .line-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 14px -6px rgba(6,199,85,0.5);
+  }
+  .line-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .cta-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: rgba(43,38,32,0.5);
+    letter-spacing: 0.02em;
+  }
+
+  /* Section divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 64px 0 32px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,161,90,0.5), transparent);
+  }
+  .divider span {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Three part story */
+  .story-block {
+    margin-bottom: 8px;
+    padding: 32px 0;
+    position: relative;
+  }
+
+  .story-block:not(:last-child) {
+    border-bottom: 1px dashed rgba(43,38,32,0.14);
+  }
+
+  .story-eyebrow {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--persimmon-deep);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .story-eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--persimmon);
+  }
+
+  .story-illo {
+    display: block;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 6px 16px -6px rgba(43,38,32,0.3);
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .story-block h2 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .story-block p {
+    font-size: 15.5px;
+    color: rgba(43,38,32,0.78);
+    line-height: 1.95;
+  }
+
+  .story-block p + p { margin-top: 14px; }
+
+  .highlight {
+    background: linear-gradient(180deg, transparent 60%, rgba(217,108,63,0.18) 60%);
+    padding: 0 2px;
+    font-weight: 500;
+  }
+
+  /* Game preview card */
+  .game-card {
+    margin: 48px 0;
+    background: var(--paper-warm);
+    border-radius: 24px;
+    padding: 32px 28px;
+    position: relative;
+    border: 1px solid rgba(201,161,90,0.25);
+  }
+
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 32px;
+    background: var(--moss);
+    color: white;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+    content: '1日目のあそび';
+  }
+
+  .game-card h3 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 19px;
+    margin: 14px 0 12px;
+    color: var(--ink);
+  }
+
+  .game-card p {
+    font-size: 14.5px;
+    color: rgba(43,38,32,0.75);
+    line-height: 1.9;
+  }
+
+  .game-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .game-tag {
+    font-size: 12px;
+    color: var(--moss);
+    background: rgba(107,122,94,0.1);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* Steps */
+  .steps {
+    margin: 40px 0;
+  }
+  .step {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+  }
+  .step-num {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--persimmon);
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .step-text {
+    font-size: 15px;
+    color: rgba(43,38,32,0.8);
+    line-height: 1.85;
+    padding-top: 2px;
+  }
+  .step-text strong {
+    display: block;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  /* Reassurance box */
+  .reassure {
+    background: rgba(107,122,94,0.08);
+    border-left: 3px solid var(--moss);
+    border-radius: 4px 16px 16px 4px;
+    padding: 22px 24px;
+    margin: 40px 0;
+  }
+  .reassure p {
+    font-size: 14.5px;
+    color: rgba(43,38,32,0.8);
+    line-height: 1.9;
+  }
+  .reassure .sign {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--moss);
+    font-weight: 600;
+  }
+
+  /* Privacy note */
+  .privacy-note {
+    background: rgba(201,161,90,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px 16px 16px 4px;
+    padding: 22px 24px;
+    margin: 24px 0 40px;
+  }
+  .privacy-note h3 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .privacy-note p {
+    font-size: 13.5px;
+    color: rgba(43,38,32,0.78);
+    line-height: 1.9;
+  }
+  .privacy-note p + p { margin-top: 10px; }
+
+  /* Final CTA */
+  .final-cta {
+    text-align: center;
+    padding: 56px 0 80px;
+  }
+  .final-cta h2 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .final-cta .sub {
+    font-size: 14.5px;
+    color: rgba(43,38,32,0.65);
+    margin-bottom: 20px;
+  }
+  .final-cta .gift-note {
+    display: inline-block;
+    font-size: 13.5px;
+    color: var(--persimmon-deep);
+    font-weight: 500;
+    padding: 8px 18px;
+    border: 1px solid rgba(201,161,90,0.4);
+    border-radius: 100px;
+    background: rgba(201,161,90,0.1);
+    margin-bottom: 28px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 28px 0 40px;
+    font-size: 12px;
+    color: rgba(43,38,32,0.4);
+    letter-spacing: 0.02em;
+  }
+  .footer-brand {
+    font-family: 'Libre Baskerville', 'Georgia', serif;
+    font-weight: 700;
+    color: rgba(43,38,32,0.6);
+  }
+
+
+  .qr-wrap {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 0;
+    border: 1px solid rgba(201,161,90,0.35);
+    background: white;
+    padding: 14px;
+  }
+  .qr-caption {
+    font-size: 12px;
+    color: rgba(43,38,32,0.55);
+    max-width: 240px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="texture"></div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <img class="brand-logo" src="logo.png" alt="Ali's English Cafe">
+    <div class="brand-mark">Ali's English Cafe</div>
+    <div class="hero-badge">お試しプログラム無料参加者募集中 · 3〜6歳のお子さま向け</div>
+
+    <img class="hero-illo" src="landing_hero.jpg" alt="親子でおもちゃのくまのぬいぐるみを使って遊んでいる様子">
+
+    <h1>ことばは、<br><span class="accent">おうちの中</span>で育つ。</h1>
+    <p class="lede">英語のレッスンではありません。おうちにあるものを使った、ほんの数分でできる英語の「ちょっと楽しい遊び」です。毎日少しずつ、無理のないペースで遊ぶうちに自然と英語が身につきます。お子さまと一緒に試してみませんか。</p>
+
+    <a href="https://line.me/R/ti/p/@227hukxw" class="line-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 3.3 2.2 6.2 5.5 7.8-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.4.2-.1 2.7-1.8 3.8-2.5.7.1 1.4.2 2.1.2 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"/></svg>
+      LINEで話を聞く
+    </a>
+    <div class="cta-note">友だち追加して、そのままメッセージを送るだけ</div>
+
+    <div class="qr-wrap">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAAE2AQAAAADDx4MEAAACRklEQVR4nO1aQY6DMAy0AalH+EGfEn622p+Fp/CAleixUpBX4ySwW6W7PTRw8RwiwJEqZWqP7ZiFXsHavLSNyPaV8eq5kPjtSZZWxJMuQB+yqQ92zmVUOJdegEA0DfjS35lHUOEWcAR4+98fxQeJVzfoQ/SPyIIHRzCop+DJ/KOMd59L9/AucBJ2M4Ojir/b2L5/+ZhGYnKydkIUOnJ+3W12fmXUiFcS9SNrRSsxcsUYpt8sXj1D8/59NwY66PnKquc0Xe+s0qEmHs0/jvOPH1goZVVek97oOArT80PzK9FFk16nC5jRRBik4JvpRxk18qtWmHoIxk0LkAShGxO5uQsyDV/GRxl19JySQ2jB0cbItYu61efP0VTYt7J8XiU3svpAPMJnRhhyjWj+UUZF/xC4RlINytbsJMZHGRX4IEWKUuSUgGxIPUbj49h+IjnRLiKCFuqPhMSM1R+H1h/L1kDcX2mPXNAPy3ePrAdDrj9ykqX4nWSZfpRRo19yQVjShGoXEcrXIUiy7P7jjPqc4gUUBDwtsEdNMf84Vj8e4LdEWEXd9OM8//DaRcxJ73aba/pRRs3+ro8Jbpu6iKmfaP2Sv9C8fd8U7zgYV4N69nfUH2teotpbv+SE+RICAW7uiD/mlHPFTda/OmW+xMdQFWLTJA9h2X3tWfMlbhkQpTodMsFTG5ho7TBpYnpeRs1zmdB0j/eDskn57WLzcKfNl4Sc4C6pkaLMWP1x0nwJX4TcjLehFWa8KqbB4tVBfLDNtxdxll5+A6qb1gPKRG3iAAAAAElFTkSuQmCC" alt="LINE QRコード" class="qr-img">
+      <div class="qr-caption">この画面を見せられた方は、ご自身のカメラでQRコードを読み取っても追加できます</div>
+    </div>
+  </section>
+
+  <div class="divider"><span>はじめる前に、少しだけ</span></div>
+
+  <div class="story-block">
+    <div class="story-eyebrow"><span class="dot"></span>ひとつめ</div>
+    <img class="story-illo" src="landing_icon1.jpg" alt="おもちゃの車で遊ぶ男の子">
+    <h2>子どもは、母国語を<br>教室で覚えたわけではない</h2>
+    <p>誰も、母国語を「授業」として教えたわけではありません。家の中で、親と過ごす毎日の中で、自然に身についたはずです。<span class="highlight">言葉は、家庭という環境の中で育つもの。</span>それは、どの言語でも同じはずです。英語も家庭環境の中に取り入れれることができれば、自然と身につけることができるのです。</p>
+    <p>英語が話せない親御さんも、心配いりません。お子さんと同じように、新しい言葉に出会うのはあなたも一緒。どちらかが「先生」である必要はなく、一緒に少しずつ身につけていくものです。</p>
+  </div>
+
+  <div class="story-block">
+    <div class="story-eyebrow"><span class="dot"></span>ふたつめ</div>
+    <img class="story-illo" src="landing_icon2.jpg" alt="くまのぬいぐるみを抱きしめる女の子">
+    <h2>英語のレッスンだけでは、<br>英語が話せるようにはならない</h2>
+    <p>週に1、2回英語のレッスンに頑張って子どもを通わせても、なかなか英語は話せるようにはなりません。それは、先生が子ども一人ひとりに使える時間は、実はとても短く、<span class="highlight">インプットもアウトプットも足りない</span>からです。そして、レッスン以外の残りの一週間、英語は子供の生活の中のどこにも存在しません。レッスンの外側に、英語を使う場面がない。それが、英語を習っても話せるようにならない一番の理由だと考えています。</p>
+    <p>アプリや動画教材も、もちろん悪くはありません。英語の音に触れる機会にはなります。でも、そこには人のぬくもりがありません。画面の中で完結してしまい、お子さんが触れているのは画面であって、人ではないのです。英語は本来、誰かとの関わりの中で身についていくものです。大好きな人と触れ合いながら、笑いながら覚えた言葉は、画面の向こうの声よりもずっと長く残ります。</p>
+  </div>
+
+  <div class="story-block">
+    <div class="story-eyebrow"><span class="dot"></span>みっつめ</div>
+    <img class="story-illo" src="landing_icon3.jpg" alt="毛布の中から笑顔を見せる子ども">
+    <h2>だから、おうちで<br>少しだけ遊んでみる</h2>
+    <p>ママやパパが英語が話せなくても大丈夫です。おうちにあるものや、毎日の生活の中で自然に出会う場面を使った英語の遊びを、説明の通りに子どもと一緒にやるだけ。<span class="highlight">大人は先生になる必要はありません。</span>一緒に遊んで楽しむだけで十分です。さらに、子どもと楽しんだ動画をLINEで送ると、発音や英語の言い回しのアドバイスなどをもらえます。毎日少しずつ、無理のないペースで子どもと楽しみながら、生きた英語を身につけましょう。</p>
+  </div>
+
+  <div class="game-card">
+    <h3>たとえば、こんな遊びから</h3>
+    <p>お子さんがいつも使っているスプーンを持って、お子さまに近づけます。触ろうとしたら、ちょっと引っ込めて「Spoon（スプーン）」と言いましょう。また挑戦！たまに取らせたり、たまにわざと外したりしながら、楽しく遊んでみてください。「Spoon」を2〜3回言ってもらってから取らせてあげるくらいが、ちょうどいいペースです。ひと通り遊んだら役を交代。今度はお子さんがスプーンを持って、ママやパパが取る番です。何度かくり返すうちに、お子さんは単語をすっかり覚えてしまっていますよ。</p>
+    <div class="game-tags">
+      <span class="game-tag">準備なし</span>
+      <span class="game-tag">短時間でOK</span>
+      <span class="game-tag">英語力不要</span>
+    </div>
+  </div>
+
+  <div class="divider"><span>参加はとてもシンプル</span></div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-text"><strong>LINEでメッセージ</strong>下のボタンから、ひとことメッセージをください。お子さまの年齢だけ教えていただければ十分です。</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-text"><strong>毎日、英語の遊びが届く</strong>その日にやる遊びを、ひとつずつご案内します。読んですぐわかる内容です。できない日があっても大丈夫です。お試し版では2週間分をご用意しています。</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-text"><strong>できれば、動画を一本</strong>30秒程度で大丈夫です。発音は完璧でなくて構いません。楽しんでいる様子が一番大切です。</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-text"><strong>アドバイスが届く</strong>動画を送ってくださった方には、こちらからアドバイスやフィードバックを送らせていただきます。動画以外でも、今日の遊びの感想やご意見などをお送りいただくのも大歓迎です。</div>
+    </div>
+  </div>
+
+  <div class="reassure">
+    <p>これは楽しみながら英語で遊ぶプログラムです。完璧な発音や、毎日欠かさず続けることを求めていません。できない日やうまくいかない日があっても全然大丈夫です。無理せず、気負わず、少しずつ英語をおうちの中に取り入れていきましょう。</p>
+    <p>このプログラムは、英会話教師、講師育成を担当するトレーニングインストラクター、そして2校のスクール運営者としての経験をもとに作成していますが、まだまだ試行錯誤をしているところです。よりよいプログラムへの改善のため、ぜひ皆様の正直な感想やご意見を聞かせてください。</p>
+    <div class="sign">— Ali（元ESL教師・トレーニングインストラクター）</div>
+  </div>
+
+  <div class="privacy-note">
+    <h3>動画・個人情報の取り扱いについて</h3>
+    <p>このプログラムでは、遊びの様子を撮った短い動画を、LINEで送っていただくことがあります。いただいた動画は、個別にアドバイスをお送りするためだけに使用し、ご本人の同意なく、SNSやウェブサイトなど外部に公開することは一切ありません。</p>
+    <p>お送りいただいた動画や個人情報は、安全に管理し、プログラムのご案内や改善の目的以外には使用しません。削除をご希望の場合は、いつでもLINEでお知らせください。速やかに対応いたします。</p>
+    <p>ご不明な点やご不安なことがあれば、遠慮なくLINEでお尋ねください。</p>
+  </div>
+
+  <div class="final-cta">
+    <h2>まずは、話を聞いてみる<br>だけでも大丈夫です</h2>
+    <p class="sub">興味がある、という段階でも歓迎します</p>
+    <p class="gift-note">友だち追加すると、英語の絵本（日本語・英語併記）をプレゼントしています</p>
+    <a href="https://line.me/R/ti/p/@227hukxw" class="line-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 3.3 2.2 6.2 5.5 7.8-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.4.2-.1 2.7-1.8 3.8-2.5.7.1 1.4.2 2.1.2 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"/></svg>
+      LINEで話を聞く
+    </a>
+  </div>
+
+  <footer><span class="footer-brand">Ali's English Cafe</span> · おうちで英語ことば遊び · お試しプログラム</footer>
+
+</div>
+
+</body>
+</html>
